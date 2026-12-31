@@ -1,4 +1,4 @@
-// Kayitlar Firestore'da durur. Adresteki gizli anahtar olmadan ne okunur ne yazilir; kilitli bolumu sunucu 31 Aralik 2027'ye kadar kimseye vermez.
+// Kayitlar Firestore'da durur. Adresteki gizli anahtar olmadan ne okunur ne yazilir.
 const PROJE = 'portfoy01-73596', API = 'AIzaSyDVI9OJvfzWNE0tzzLTMD6bopS7ZMLVWuI';
 const YOL = `projects/${PROJE}/databases/(default)/documents`, KOK = `https://firestore.googleapis.com/v1/${YOL}`;
 export const anahtar = location.hash.slice(1).split('?')[0];

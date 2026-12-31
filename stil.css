@@ -39,3 +39,4 @@ input[type=text],.metin input,textarea{width:100%;min-height:56px;padding:12px 1
 blockquote{background:var(--kar);color:#123;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}cite{display:block;font-style:normal;font-weight:750;margin-top:8px}
 article{margin-bottom:24px}article h3{color:var(--altin)}article p{overflow-wrap:anywhere}article img{width:100%;margin-top:10px;display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.sonuc .foto{width:min(320px,92%);padding-bottom:12px;margin:0 auto 22px}.sonuc .foto:nth-of-type(even){rotate:1.6deg}.sonuc .foto img{max-height:none}figcaption{color:#123;font-weight:750;text-align:center;padding-top:10px}blockquote p{margin-top:4px}

@@ -2,8 +2,8 @@ import { anahtar, oku, yaz, rastgele, kimlik } from './veri.js';
 
 // ---------- Sorular ----------
 const SORU = [['s1', 'Grupta en çok kim ses kaydı atar?'], ['s2', '“Yoldayım” deyip hâlâ evde olan kim?'], ['s3', 'Mesajı görüp cevap yazmayı en çok kim unutur?'], ['s4', '2027’de en çok kim gezer?'], ['s5', '2027’de bizi en çok kim şaşırtır?']];
-const YILBASI = new Date(2027, 0, 1), KAPANIS = Date.UTC(2027, 0, 2), ACILIS = Date.UTC(2027, 11, 31, 17);
-const simdi = () => Date.now(), acildi = () => simdi() >= ACILIS, kapandi = () => simdi() >= KAPANIS;
+const YILBASI = new Date(2027, 0, 1), KAPANIS = Date.UTC(2027, 0, 2);
+const simdi = () => Date.now(), kapandi = () => simdi() >= KAPANIS;
 
 const kok = document.getElementById('app'), DEPO = `kapsul-${anahtar.slice(0, 6)}`;
 const h = (ad, oz = {}, ...ic) => { const e = document.createElement(ad); for (const [k, v] of Object.entries(oz)) { if (v === false || v == null) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v); } e.append(...ic.flat(3).filter((x) => x != null && x !== false)); return e; };
@@ -12,7 +12,7 @@ let c = (() => { try { return JSON.parse(localStorage.getItem(DEPO) || '{}'); } 
 
 // ---------- Sus: cevap verdikce dolan kapsul ----------
 const RENK = ['#f3b63f', '#8fd3c4', '#fff6e6', '#f08a7a', '#f3b63f', '#8fd3c4', '#fff6e6', '#f08a7a', '#f3b63f'], YER = [[88, 178], [118, 184], [148, 180], [102, 158], [133, 160], [76, 156], [160, 156], [118, 137], [92, 134]];
-const sus = (n, muhur) => { const k = h('div', { class: 'sus' + (muhur ? ' muhurlu' : ''), 'aria-hidden': 'true' }); k.innerHTML = `<svg viewBox="0 0 236 224"><path d="M118 0v34" stroke="#f3b63f" stroke-width="2"/><g class="govde"><circle cx="118" cy="132" r="80" fill="#d92b3a"/><circle cx="118" cy="132" r="66" fill="#a81a2c"/>${YER.slice(0, n).map(([x, y], i) => `<rect class="${i === n - 1 ? 'dus' : ''}" x="${x - 11}" y="${y - 8}" width="22" height="16" fill="${RENK[i]}" transform="rotate(${(i * 37) % 50 - 25} ${x} ${y})"/>`).join('')}<path d="M70 92q14-26 42-30" fill="none" stroke="#fff6e6" stroke-width="7" stroke-linecap="round" opacity=".55"/></g><g class="kapak"><rect x="96" y="38" width="44" height="22" fill="#f3b63f"/><path d="M96 45h44M96 53h44" stroke="#c98a1c" stroke-width="2"/><circle cx="118" cy="34" r="7" fill="none" stroke="#f3b63f" stroke-width="4"/></g>${muhur ? '<g class="muhur"><path d="M40 118q78 34 156 0v34q-78 34-156 0z" fill="#f3b63f"/><text x="118" y="158" text-anchor="middle">31.12.2027</text></g>' : ''}</svg>`; return k; };
+const sus = (n, muhur) => { const k = h('div', { class: 'sus' + (muhur ? ' muhurlu' : ''), 'aria-hidden': 'true' }); k.innerHTML = `<svg viewBox="0 0 236 224"><path d="M118 0v34" stroke="#f3b63f" stroke-width="2"/><g class="govde"><circle cx="118" cy="132" r="80" fill="#d92b3a"/><circle cx="118" cy="132" r="66" fill="#a81a2c"/>${YER.slice(0, n).map(([x, y], i) => `<rect class="${i === n - 1 ? 'dus' : ''}" x="${x - 11}" y="${y - 8}" width="22" height="16" fill="${RENK[i]}" transform="rotate(${(i * 37) % 50 - 25} ${x} ${y})"/>`).join('')}<path d="M70 92q14-26 42-30" fill="none" stroke="#fff6e6" stroke-width="7" stroke-linecap="round" opacity=".55"/></g><g class="kapak"><rect x="96" y="38" width="44" height="22" fill="#f3b63f"/><path d="M96 45h44M96 53h44" stroke="#c98a1c" stroke-width="2"/><circle cx="118" cy="34" r="7" fill="none" stroke="#f3b63f" stroke-width="4"/></g>${muhur ? '<g class="muhur"><path d="M40 118q78 34 156 0v34q-78 34-156 0z" fill="#f3b63f"/><text x="118" y="158" text-anchor="middle">2027</text></g>' : ''}</svg>`; return k; };
 
 // ---------- Sayac ----------
 const iki = (n) => String(n).padStart(2, '0');
@@ -34,7 +34,7 @@ const isimler = (sec, { secili, haric, ekle = 'İsim ekle' } = {}) => {
 
 function giris() {
   goster(sus(0), h('h1', { class: 'baslik' }, '2027 Zaman Kapsülü'),
-    kapandi() ? h('p', { class: 'alt' }, 'Kapsül mühürlendi.') : [h('p', { class: 'alt' }, simdi() < YILBASI ? 'Yeni yıla' : 'Mutlu yıllar!'), simdi() < YILBASI && h('p', { class: 'sayac yer' }), h('p', { class: 'aciklama' }, '9 soru, 2 dakika. Oylamanın sonucu hemen çıkar. Hedefin, fotoğrafın ve gizli notun 31 Aralık 2027’ye kadar kilitli kalır.'), h('button', { class: 'ana', onclick: ben }, 'Kapsülü doldur')],
+    kapandi() ? h('p', { class: 'alt' }, 'Kapsül mühürlendi.') : [h('p', { class: 'alt' }, simdi() < YILBASI ? 'Yeni yıla' : 'Mutlu yıllar!'), simdi() < YILBASI && h('p', { class: 'sayac yer' }), h('p', { class: 'aciklama' }, '9 soru, 2 dakika. Bitirince grubun cevaplarını, hedeflerini, fotoğraflarını ve notlarını görürsün. Seninkileri de grup görür.'), h('button', { class: 'ana', onclick: ben }, 'Kapsülü doldur')],
     kapandi() && h('button', { class: 'ana', onclick: sonuc }, 'Sonuçları gör'), dolduran.length > 0 && h('p', { class: 'kucuk' }, `${dolduran.length} kişi doldurdu`));
   kok.querySelector('.yer')?.replaceWith(sayac(YILBASI, (e) => { e.previousSibling.textContent = 'Mutlu yıllar!'; e.remove(); kutla(); }));
 }
@@ -49,7 +49,7 @@ const grupDevam = () => { const l = kisiler.length; if (l < 4) grup(); else { go
 function kimSorusu(k, s) { ekran(s, ...isimler((ad) => { c[k] = ad; ileri(); }, { secili: c[k] })); }
 const metin = (alan, oz, dugme, zorunlu) => { const g = h(oz.uzun ? 'textarea' : 'input', { maxlength: oz.en, placeholder: oz.ornek, 'aria-label': oz.ad, rows: oz.uzun ? 4 : null, autocomplete: 'off' }), b = h('button', { class: 'ana', disabled: zorunlu && !c[alan] }, dugme); g.value = c[alan] || ''; g.addEventListener('input', () => { c[alan] = g.value.trim(); b.disabled = zorunlu && !c[alan]; }); return h('form', { class: 'metin', onsubmit: (e) => { e.preventDefault(); ileri(); } }, g, b); };
 function kelimeSorusu() { ekran('2026’yı tek kelimeyle anlat', metin('kelime', { ad: 'Kelime', ornek: 'Bir kelime', en: 20 }, 'Devam', true), h('p', { class: 'kucuk' }, 'Bu kelime sonuçlarda isimsiz görünür.')); }
-function hedefSorusu() { ekran('2027’de mutlaka yapacağın tek şey ne?', metin('hedef', { ad: 'Hedefin', ornek: 'Yazdığın kilitlenir', en: 200, uzun: true }, 'Kapsüle koy', true)); }
+function hedefSorusu() { ekran('2027’de mutlaka yapacağın tek şey ne?', metin('hedef', { ad: 'Hedefin', ornek: 'Grup da görecek', en: 200, uzun: true }, 'Kapsüle koy', true)); }
 
 // ---------- Fotograf: telefonda kucultulur ----------
 async function kucult(f) { const u = URL.createObjectURL(f), r = new Image(); r.src = u; await r.decode(); let w = 1100, d; const t = h('canvas'); for (const q of [0.8, 0.7, 0.6, 0.5, 0.4]) { const o = Math.min(1, w / Math.max(r.naturalWidth, r.naturalHeight)); t.width = Math.round(r.naturalWidth * o); t.height = Math.round(r.naturalHeight * o); t.getContext('2d').drawImage(r, 0, 0, t.width, t.height); d = t.toDataURL('image/jpeg', q); if (d.length < 480000) break; w *= 0.85; } URL.revokeObjectURL(u); if (d.length > 690000) throw 0; return d; }
@@ -58,8 +58,8 @@ function fotoSorusu() {
   ekran('2026’dan bir fotoğraf bırak', c.foto && h('figure', { class: 'foto' }, h('img', { src: c.foto, alt: 'Seçtiğin fotoğraf' })), g, h('label', { for: 'foto', class: c.foto ? 'ikinci' : 'ana' }, c.foto ? 'Başka fotoğraf seç' : 'Fotoğraf seç'), hata, c.foto ? h('button', { class: 'ana', onclick: ileri }, 'Kapsüle koy') : h('button', { class: 'ikinci', onclick: ileri }, 'Fotoğrafsız geç'));
 }
 function notSorusu() {
-  if (!c.kime) return ekran('Kime gizli not bırakıyorsun?', ...isimler((ad) => { c.kime = ad; sakla(); notSorusu(); }, { haric: c.ben }), h('button', { class: 'ikinci', onclick: () => { c.not = ''; ileri(); } }, 'Notsuz geç'));
-  ekran(`${c.kime} için gizli not`, metin('not', { ad: 'Notun', ornek: 'Bir yıl sonra okuyacak', en: 400, uzun: true }, 'Kapsüle koy', true), h('button', { class: 'ikinci', onclick: () => { c.kime = ''; notSorusu(); } }, 'Başka birini seç'));
+  if (!c.kime) return ekran('Kime not bırakıyorsun?', ...isimler((ad) => { c.kime = ad; sakla(); notSorusu(); }, { haric: c.ben }), h('button', { class: 'ikinci', onclick: () => { c.not = ''; ileri(); } }, 'Notsuz geç'));
+  ekran(`${c.kime} için not`, metin('not', { ad: 'Notun', ornek: 'Grup da görecek', en: 400, uzun: true }, 'Kapsüle koy', true), h('button', { class: 'ikinci', onclick: () => { c.kime = ''; notSorusu(); } }, 'Başka birini seç'));
 }
 
 // ---------- Muhur ----------
@@ -76,33 +76,30 @@ function muhurle() {
       hata.textContent = e.kod === 409 ? `${c.ben} adıyla kapsül zaten doldurulmuş.` : e.kod === 403 ? 'Kapsül artık yeni kayıt almıyor.' : 'Gönderilemedi. Cevapların duruyor, internetini kontrol edip yeniden dene.'; b.disabled = false; b.textContent = 'Mührü bas';
     }
   } }, 'Mührü bas');
-  goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: () => { adim = ADIM.length - 1; ADIM[adim](); } }, 'Geri')), sus(9), h('h1', { class: 'soru' }, 'Kapsülün hazır'), h('p', { class: 'aciklama' }, 'Mühürledikten sonra cevaplarını değiştiremezsin.'), b, hata);
+  goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: () => { adim = ADIM.length - 1; ADIM[adim](); } }, 'Geri')), sus(9), h('h1', { class: 'soru' }, 'Kapsülün hazır'), h('p', { class: 'aciklama' }, 'Gönderince cevapların gruba açılır ve değiştirilemez.'), b, hata);
 }
 function bitti() { c = { ben: c.ben, no: c.no, bitti: true }; sakla(); goster(sus(9, true), h('h1', { class: 'baslik' }, 'Mühürlendi')); kutla(); setTimeout(sonuc, 2200); }
 
 // ---------- Sonuclar ----------
 const say = (l) => { const m = new Map(); for (const x of l) if (x) { const k = x.toLocaleLowerCase('tr'); m.set(k, [x, (m.get(k)?.[1] || 0) + 1]); } return [...m.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr')); };
 async function sonuc() {
-  goster(sus(9, true), h('h1', { class: 'baslik' }, 'Sonuçlar'), h('p', { class: 'aciklama' }, 'Yükleniyor…')); let oylar;
+  goster(sus(9, true), h('h1', { class: 'baslik' }, 'Sonuçlar'), h('p', { class: 'aciklama' }, 'Yükleniyor…')); let oylar, birakilan = [];
   const ciz = () => {
     const n = oylar.length, blok = SORU.map(([k, s]) => { const l = say(oylar.map((o) => o[k])), en = l[0]?.[1]; return h('section', { class: 'sonuc' }, h('h2', {}, s), h('ol', {}, l.slice(0, 5).map(([ad, x]) => h('li', { class: x === en ? 'ilk' : '' }, h('span', {}, ad), h('span', {}, `%${Math.round(x / n * 100)}`), h('i', {}, h('b', { style: `width:${x / n * 100}%` }))))), l.length > 5 && h('p', { class: 'kucuk' }, `ve ${l.length - 5} kişi daha`)); });
     const kel = say(oylar.map((o) => o.kelime)), enk = kel[0]?.[1] || 1, y = scrollY;
-    ic.replaceChildren(...(n ? [h('p', { class: 'aciklama' }, `${n} kişi cevapladı.`), ...blok, h('section', { class: 'sonuc' }, h('h2', {}, '2026 bizim için'), h('p', { class: 'kelimeler' }, kel.map(([k, x]) => h('span', { style: `font-size:${22 + 18 * (x - 1) / Math.max(1, enk - 1)}px` }, x > 1 ? `${k} ×${x}` : k))))] : [h('p', { class: 'aciklama' }, 'Henüz kimse doldurmadı.')]), h('section', { class: 'sonuc' }, h('h2', {}, 'Kapsülü dolduranlar'), h('p', {}, dolduran.join(', ') || 'Kimse yok'))); scrollTo(0, y);
+    ic.replaceChildren(...(n ? [h('p', { class: 'aciklama' }, `${n} kişi cevapladı.`), ...blok, h('section', { class: 'sonuc' }, h('h2', {}, '2026 bizim için'), h('p', { class: 'kelimeler' }, kel.map(([k, x]) => h('span', { style: `font-size:${22 + 18 * (x - 1) / Math.max(1, enk - 1)}px` }, x > 1 ? `${k} ×${x}` : k))))] : [h('p', { class: 'aciklama' }, 'Henüz kimse doldurmadı.')]), ...(gorur ? gruptan(birakilan) : n ? [h('section', { class: 'sonuc' }, h('p', {}, 'Hedefleri, fotoğrafları ve notları görmek için önce kapsülü doldur.'))] : []), h('section', { class: 'sonuc' }, h('h2', {}, 'Kapsülü dolduranlar'), h('p', {}, dolduran.join(', ') || 'Kimse yok'))); scrollTo(0, y);
   };
-  const ic = h('div'), cek = async () => { [oylar, dolduran] = await Promise.all([oku('oy'), oku('dolduran').then((l) => l.map((d) => d.ad))]); };
+  const gorur = c.bitti || kapandi(), ic = h('div'), cek = async () => { let g; [oylar, dolduran, g] = await Promise.all([oku('oy'), oku('dolduran').then((l) => l.map((d) => d.ad)), gorur && birakilan.length === 0 ? oku('kilitli') : null]); if (gorur) { if (!g && birakilan.length !== oylar.length) g = await oku('kilitli'); if (g) birakilan = g.sort((a, b) => a.ad.localeCompare(b.ad, 'tr')); } };
   try { await cek(); } catch { goster(sus(9, true), h('h1', { class: 'baslik' }, 'Sonuçlar'), h('p', { class: 'hata' }, 'Sonuçlar yüklenemedi.'), h('button', { class: 'ana', onclick: sonuc }, 'Yeniden dene')); return; }
-  const kilit = acildi() ? h('button', { class: 'ana', onclick: ac }, 'Kapsülü aç') : [h('p', { class: 'alt' }, 'Kapsülün açılmasına'), h('p', { class: 'sayac yer' })];
   const paylas = async () => { const m = `2027 Zaman Kapsülü\n${SORU.map(([k, s]) => { const l = say(oylar.map((o) => o[k])), e = l.filter((x) => x[1] === l[0][1]).map((x) => x[0]); return `${s} ${e.join(', ')}`; }).join('\n')}\n\n${location.href}`; try { if (navigator.share) await navigator.share({ text: m }); else { await navigator.clipboard.writeText(m); p.textContent = 'Kopyalandı'; } } catch { /* vazgecti */ } }, p = h('button', { class: 'ana', onclick: paylas }, 'Sonuçları gruba at');
-  goster(sus(9, true), h('h1', { class: 'baslik' }, 'Sonuçlar'), kilit, ic, !acildi() && h('button', { class: 'ikinci', onclick: takvim }, 'Açılış gününü takvime ekle'), oylar.length > 0 && p, !c.bitti && !kapandi() && h('button', { class: 'ikinci', onclick: giris }, 'Kapsülü doldur')); ciz(); kok.querySelector('.yer')?.replaceWith(sayac(ACILIS, () => sonuc()));
+  goster(sus(9, true), h('h1', { class: 'baslik' }, 'Sonuçlar'), ic, oylar.length > 0 && p, !c.bitti && !kapandi() && h('button', { class: 'ikinci', onclick: giris }, 'Kapsülü doldur')); ciz();
   yenileZ = setInterval(async () => { if (document.hidden || !ic.isConnected) return; const o = oylar.length; try { await cek(); if (oylar.length !== o) ciz(); } catch { /* sonra yine denenir */ } }, 15000);
 }
-function takvim() { const t = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//kapsul//TR\r\nBEGIN:VEVENT\r\nUID:kapsul-2027@zaman\r\nDTSTAMP:20261231T120000Z\r\nDTSTART:20271231T170000Z\r\nDTEND:20271231T180000Z\r\nSUMMARY:2027 Zaman Kapsülü açılıyor\r\nDESCRIPTION:${location.href}\r\nURL:${location.href}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Kapsül açılıyor\r\nTRIGGER:PT0S\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`; const a = h('a', { href: URL.createObjectURL(new Blob([t], { type: 'text/calendar' })), download: 'zaman-kapsulu.ics' }); document.body.append(a); a.click(); a.remove(); }
-
-// ---------- 31 Aralik 2027 ----------
-async function ac() {
-  let l; try { l = await oku('kilitli'); } catch { return; } const ad = c.ben && dolduran.includes(c.ben) ? c.ben : null;
-  const ciz = (benim) => { const n = l.filter((x) => x.not && x.kime === benim); goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: sonuc }, 'Geri')), h('h1', { class: 'baslik' }, 'Kapsül açıldı'), benim ? h('section', { class: 'sonuc' }, h('h2', {}, `${benim}, sana bırakılan notlar`), n.length ? n.map((x) => h('blockquote', {}, x.not, h('cite', {}, x.ad))) : h('p', {}, 'Bu kez not yok.')) : [h('h2', {}, 'Notlarını okumak için adını seç'), h('div', { class: 'isimler' }, kisiler.map((k) => h('button', { onclick: () => ciz(k) }, k)))], h('section', { class: 'sonuc' }, h('h2', {}, '2027 hedefleriniz'), l.map((x) => h('article', {}, h('h3', {}, x.ad), h('p', {}, x.hedef), x.foto?.startsWith('data:image/jpeg') && h('img', { src: x.foto, alt: `${x.ad} bıraktı`, loading: 'lazy' }))))); kutla(); }; ciz(ad);
-}
+const gruptan = (l) => [
+  l.some((x) => x.not) && h('section', { class: 'sonuc' }, h('h2', {}, 'Notlar'), l.filter((x) => x.not).map((x) => h('blockquote', {}, h('b', {}, `${x.kime},`), h('p', {}, x.not), h('cite', {}, x.ad)))),
+  l.length > 0 && h('section', { class: 'sonuc' }, h('h2', {}, '2027’de mutlaka'), l.map((x) => h('article', {}, h('h3', {}, x.ad), h('p', {}, x.hedef)))),
+  l.some((x) => x.foto) && h('section', { class: 'sonuc' }, h('h2', {}, '2026’dan kalanlar'), l.filter((x) => x.foto?.startsWith('data:image/jpeg')).map((x) => h('figure', { class: 'foto' }, h('img', { src: x.foto, alt: `${x.ad} bıraktı`, loading: 'lazy' }), h('figcaption', {}, x.ad)))),
+].filter(Boolean);
 
 // ---------- Kar ve kutlama ----------
 const t = document.getElementById('kar'), x = t.getContext('2d'), az = matchMedia('(prefers-reduced-motion:reduce)').matches; let G, Y, tane = [], konfeti = [];
