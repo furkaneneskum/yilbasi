@@ -26,7 +26,7 @@ const ileri = () => { adim++; sakla(); adim < ADIM.length ? ADIM[adim]() : muhur
 const ekran = (soru, ...ic) => goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: geri }, 'Geri'), h('span', {}, `${adim + 1} / ${ADIM.length}`)), sus(adim), h('h1', { class: 'soru' }, soru), ...ic);
 const adGecerli = (a) => a.trim().replace(/\s+/g, ' ').slice(0, 24);
 async function kisiEkle(ad) { ad = adGecerli(ad); if (!ad) return null; const v = kisiler.find((k) => kimlik(k) === kimlik(ad)); if (v) return v; try { await yaz([['kisi', kimlik(ad), { ad }]]); } catch (e) { if (e.kod !== 409) throw e; } kisiler.push(ad); return ad; }
-const isimler = (sec, { secili, haric, ekle = 'İsim ekle' } = {}) => {
+const isimler = (sec, { secili, haric, ekle = 'Başka isim yaz' } = {}) => {
   const hata = h('p', { class: 'hata', role: 'alert' }), g = h('input', { type: 'text', maxlength: 24, placeholder: ekle, 'aria-label': ekle, autocomplete: 'off', enterkeyhint: 'done' });
   const f = h('form', { class: 'ekle', onsubmit: async (e) => { e.preventDefault(); if (!g.value.trim()) return g.focus(); f.inert = true; try { sec(await kisiEkle(g.value)); } catch { hata.textContent = 'Eklenemedi. İnternetini kontrol edip yeniden dene.'; } f.inert = false; } }, g, h('button', {}, 'Ekle'));
   return [h('div', { class: 'isimler' }, kisiler.filter((k) => k !== haric).sort((a, b) => a.localeCompare(b, 'tr')).map((k) => h('button', { class: secili === k ? 'secili' : '', onclick: () => sec(k) }, k))), f, hata];
@@ -39,13 +39,14 @@ function giris() {
   kok.querySelector('.yer')?.replaceWith(sayac(YILBASI, (e) => { e.previousSibling.textContent = 'Mutlu yıllar!'; e.remove(); kutla(); }));
 }
 function ben() {
-  adim = 0; goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: giris }, 'Geri')), h('h1', { class: 'soru' }, 'Sen kimsin?'), ...isimler((ad) => { if (dolduran.some((d) => kimlik(d) === kimlik(ad))) { const p = kok.querySelector('.hata'); p.textContent = `${ad} kapsülü zaten doldurdu. Aynı isimde biriysen soyadının ilk harfini ekle.`; return; } c.ben = ad; sakla(); grup(); }, { secili: c.ben, ekle: 'Adını yaz' }));
+  adim = 0; const hata = h('p', { class: 'hata', role: 'alert' }), g = h('input', { type: 'text', maxlength: 24, placeholder: 'Adını yaz', 'aria-label': 'Adın', autocomplete: 'given-name', enterkeyhint: 'next' }), b = h('button', { class: 'ana', disabled: !c.ben }, 'Devam'); g.value = c.ben || '';
+  g.addEventListener('input', () => { b.disabled = !g.value.trim(); hata.textContent = ''; });
+  goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: giris }, 'Geri')), h('h1', { class: 'soru' }, 'Adın ne?'), h('form', { class: 'metin', onsubmit: async (e) => {
+    e.preventDefault(); const ad = adGecerli(g.value); if (!ad) return;
+    if (dolduran.some((d) => kimlik(d) === kimlik(ad))) { hata.textContent = `${ad} kapsülü zaten doldurdu. Aynı isimde biriysen soyadının ilk harfini ekle.`; return; }
+    b.disabled = true; try { c.ben = await kisiEkle(ad); sakla(); ADIM[0](); } catch { hata.textContent = 'Devam edilemedi. İnternetini kontrol edip yeniden dene.'; b.disabled = false; }
+  } }, g, b), hata); g.focus();
 }
-function grup() {
-  if (kisiler.length >= 4) return ADIM[0]();
-  goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: ben }, 'Geri')), h('h1', { class: 'soru' }, 'Grupta başka kim var?'), h('p', { class: 'aciklama' }, 'Sorularda bu isimlerden seçeceksiniz. Bir kez eklenen isim herkeste görünür.'), ...isimler((ad) => { if (ad) { grupDevam(); } }, {}), h('button', { class: 'ana', disabled: kisiler.length < 2, onclick: () => ADIM[0]() }, 'Sorulara geç'));
-}
-const grupDevam = () => { const l = kisiler.length; if (l < 4) grup(); else { goster(h('header', { class: 'ust' }, h('button', { class: 'geri', onclick: ben }, 'Geri')), h('h1', { class: 'soru' }, 'Grupta başka kim var?'), ...isimler(grupDevam, {}), h('button', { class: 'ana', onclick: () => ADIM[0]() }, 'Sorulara geç')); } kok.querySelector('input').focus(); };
 function kimSorusu(k, s) { ekran(s, ...isimler((ad) => { c[k] = ad; ileri(); }, { secili: c[k] })); }
 const metin = (alan, oz, dugme, zorunlu) => { const g = h(oz.uzun ? 'textarea' : 'input', { maxlength: oz.en, placeholder: oz.ornek, 'aria-label': oz.ad, rows: oz.uzun ? 4 : null, autocomplete: 'off' }), b = h('button', { class: 'ana', disabled: zorunlu && !c[alan] }, dugme); g.value = c[alan] || ''; g.addEventListener('input', () => { c[alan] = g.value.trim(); b.disabled = zorunlu && !c[alan]; }); return h('form', { class: 'metin', onsubmit: (e) => { e.preventDefault(); ileri(); } }, g, b); };
 function kelimeSorusu() { ekran('2026’yı tek kelimeyle anlat', metin('kelime', { ad: 'Kelime', ornek: 'Bir kelime', en: 20 }, 'Devam', true), h('p', { class: 'kucuk' }, 'Bu kelime sonuçlarda isimsiz görünür.')); }
