@@ -1,4 +1,4 @@
-import { anahtar, oku, yaz, rastgele, kimlik } from './veri.js';
+import { anahtar, oku, yaz, rastgele, kimlik } from './veri.js?v=3';
 
 // ---------- Sorular ----------
 const SORU = [['s1', 'Grupta en çok kim ses kaydı atar?'], ['s2', '“Yoldayım” deyip hâlâ evde olan kim?'], ['s3', 'Mesajı görüp cevap yazmayı en çok kim unutur?'], ['s4', '2027’de en çok kim gezer?'], ['s5', '2027’de bizi en çok kim şaşırtır?']];
