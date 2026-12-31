@@ -5,7 +5,7 @@ const SORU = [['s1', 'Grupta en çok kim ses kaydı atar?'], ['s2', '“Yoldayı
 const YILBASI = new Date(2027, 0, 1), KAPANIS = Date.UTC(2027, 0, 2);
 const simdi = () => Date.now(), kapandi = () => simdi() >= KAPANIS;
 
-const kok = document.getElementById('app'), DEPO = `yilbasi-${anahtar.slice(0, 6)}`;
+const kok = document.getElementById('app'), DEPO = `yilbasi2-${anahtar.slice(0, 6)}`;
 const h = (ad, oz = {}, ...ic) => { const e = document.createElement(ad); for (const [k, v] of Object.entries(oz)) { if (v === false || v == null) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v); } e.append(...ic.flat(3).filter((x) => x != null && x !== false)); return e; };
 const sakla = () => { try { const { foto, ...x } = c; localStorage.setItem(DEPO, JSON.stringify(x)); } catch { /* gizli sekme */ } };
 let c = (() => { try { return JSON.parse(localStorage.getItem(DEPO) || '{}'); } catch { return {}; } })(), dolduran = [], sayacZ, yenileZ;
